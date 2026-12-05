@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Куди піде Зайчик?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d8f3dc;font-family:Arial,sans-serif;color:#234;display:flex;justify-content:center}
+.game{width:min(700px,100%);padding:20px;text-align:center}h1{color:#2d6a4f;font-size:clamp(28px,7vw,45px)}
+.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 8px 20px #0002}
+#emoji{font-size:90px;margin:10px}#text{font-size:clamp(20px,5vw,28px);line-height:1.4;min-height:150px}
+.choices{display:grid;gap:14px;margin-top:20px}button{border:0;border-radius:18px;padding:17px;background:#ffca3a;color:#513b00;font-size:20px;font-weight:bold;cursor:pointer;box-shadow:0 5px #d99d00}
+button:hover{transform:scale(1.03)}button:active{transform:translateY(4px);box-shadow:none}
+#restart{display:none;background:#74c69d;color:#123;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="game">
+<h1>🐰 Куди піде Зайчик?</h1>
+<div class="card">
+<div id="emoji">🐰</div>
+<div id="text"></div>
+<div class="choices" id="choices"></div>
+<button id="restart" onclick="start()">🔄 Зіграти ще раз</button>
+</div>
+</div>
+<script>
+const scenes=[
+{e:"🌲🐰",t:"Маленьке Зайченя прокинулося у чарівному лісі. Воно захотіло знайти нового друга.",c:[["Піти до струмочка 🌊",1],["Зазирнути у дупло 🌳",2]]},
+{e:"🌊🐰",t:"Біля струмочка Зайченя почуло тихий плач. На камінці сиділа маленька жабка.",c:[["Допомогти жабці 🤝",3],["Побігти далі 🏃",4]]},
+{e:"🌳🐰",t:"У дуплі було темно, але всередині світилася маленька зірочка. Поруч почувся добрий голос.",c:[["Покликати друга ✨",3],["Обережно піти назад 🌿",4]]},
+{e:"🐰🐸✨",t:"Зайченя допомогло жабці знайти дорогу додому. Вони подружилися і разом влаштували веселий пікнік!",c:[["Почати спочатку 🔄",0]]},
+{e:"🌸🐰",t:"Зайченя знайшло галявину з ароматними квітами. Там воно зустріло метелика, але зрозуміло: друзів найкраще знаходити, коли допомагаєш іншим.",c:[["Повернутися до струмочка 🌊",1]]}
+];
+let current=0;
+const emoji=document.getElementById("emoji"),text=document.getElementById("text"),choices=document.getElementById("choices"),restart=document.getElementById("restart");
+function show(){
+ let s=scenes[current];emoji.textContent=s.e;text.textContent=s.t;choices.innerHTML="";
+ s.c.forEach(x=>{let b=document.createElement("button");b.textContent=x[0];b.onclick=()=>{current=x[1];show()};choices.appendChild(b)});
+ if(current===3){choices.style.display="none";restart.style.display="inline-block"}
+ else{choices.style.display="grid";restart.style.display="none"}
+}
+function start(){current=0;show()}
+start();
+</script>
+</body>
+</html>
